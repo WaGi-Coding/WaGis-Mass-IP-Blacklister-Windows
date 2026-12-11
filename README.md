@@ -55,6 +55,10 @@ The installed app requires administrator privileges to change Windows Firewall r
 4. Select **ADD** to create block rules. The app batches 10,000 addresses on Windows 10 and newer, or 1,000 on older Windows builds.
 5. Select **DEL** to remove this app's rules for the selected protocol and directions, or **DELETE ALL** to remove this app's rules for all protocols in the selected directions. Unrelated firewall rules are not changed.
 
+### Default IP list
+
+The default list comes from [NetAPI](https://netapi.com), a project that publishes IP addresses observed attacking its honeypot sensors. I like the project and chose its [compromised IP list](https://netapi.com/api2/netapi-compromised-ips.txt) as the default. Thanks to its creator, [slavaolesik](https://github.com/slavaolesik), for suggesting it in [issue #20](https://github.com/WaGi-Coding/WaGis-Mass-IP-Blacklister-Windows/issues/20)!
+
 ### Automatic mode and settings
 
 Open **Settings** from the application menu. Automatic mode downloads the configured list, removes matching rules, and recreates them on the selected schedule. Its **ON / OFF** state is saved and resumes when the app starts. **Do once when starting** runs an update immediately when automatic mode is enabled.
