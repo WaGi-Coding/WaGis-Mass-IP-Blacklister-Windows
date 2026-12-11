@@ -980,9 +980,9 @@ function openSettingsWindow() {
 function createWindow({ startInTray = false } = {}) {
   mainWindow = new BrowserWindow({
     width: 600,
-    height: 680,
+    height: 664,
     minWidth: 600,
-    minHeight: 680,
+    minHeight: 664,
     title: APP_TITLE,
     icon: getPublicAssetPath('icon.ico'),
     show: !startInTray,
