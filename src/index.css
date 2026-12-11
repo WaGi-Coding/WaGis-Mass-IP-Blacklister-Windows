@@ -332,10 +332,16 @@ input[type='radio'] {
   background: white;
 }
 
+.auto-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+}
+
 .interval-row {
   display: flex;
   align-items: flex-start;
-  gap: 5px;
+  gap: 3px;
   min-height: 43px;
   padding-top: 2px;
 }
@@ -347,7 +353,7 @@ input[type='radio'] {
   gap: 1px;
 }
 .number-field input {
-  width: 43px;
+  width: 38px;
   height: 25px;
   padding: 2px 4px;
   font-variant-numeric: tabular-nums;
@@ -362,6 +368,15 @@ input[type='radio'] {
 }
 .check-line {
   margin-top: 4px;
+}
+.auto-checks .check-line {
+  gap: 3px;
+  margin-top: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.auto-checks input {
+  margin: 3px;
 }
 .auto-toggle-line {
   font-size: 13px;
@@ -384,6 +399,30 @@ input[type='radio'] {
 }
 .get-list-button {
   min-width: 80px;
+}
+.preset-picker {
+  position: relative;
+  grid-column: 1 / -1;
+}
+.preset-button {
+  width: 100%;
+}
+.preset-list {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.preset-list:not([hidden]) {
+  display: grid;
+  gap: 3px;
+}
+.preset-option {
+  text-align: left;
 }
 
 .status-bar {

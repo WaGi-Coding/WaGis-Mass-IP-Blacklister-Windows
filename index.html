@@ -117,40 +117,44 @@
 
           <section class="control-group auto-group">
             <h2>Automatic Mode:</h2>
-            <div class="interval-row">
-              <span>Do every:</span>
-              <label class="number-field"
-                ><input
-                  id="intervalHours"
-                  data-operation
-                  type="number"
-                  min="0"
-                  max="24"
-                  value="0"
-                  aria-label="Hours"
-                /><span>Hours</span></label
-              >
-              <span class="interval-colon">:</span>
-              <label class="number-field"
-                ><input
-                  id="intervalMinutes"
-                  data-operation
-                  type="number"
-                  min="0"
-                  max="59"
-                  value="5"
-                  aria-label="Minutes"
-                /><span>Minutes</span></label
-              >
+            <div class="auto-options">
+              <div class="interval-row">
+                <span>Do every:</span>
+                <label class="number-field"
+                  ><input
+                    id="intervalHours"
+                    data-operation
+                    type="number"
+                    min="0"
+                    max="24"
+                    value="0"
+                    aria-label="Hours"
+                  /><span>Hours</span></label
+                >
+                <span class="interval-colon">:</span>
+                <label class="number-field"
+                  ><input
+                    id="intervalMinutes"
+                    data-operation
+                    type="number"
+                    min="0"
+                    max="59"
+                    value="5"
+                    aria-label="Minutes"
+                  /><span>Minutes</span></label
+                >
+              </div>
+              <div class="auto-checks">
+                <label class="check-line"
+                  ><input id="doOnce" data-operation type="checkbox" checked />
+                  Do once when starting</label
+                >
+                <label class="check-line auto-toggle-line"
+                  ><input id="autoToggle" type="checkbox" />
+                  <strong>ON / OFF</strong></label
+                >
+              </div>
             </div>
-            <label class="check-line"
-              ><input id="doOnce" data-operation type="checkbox" checked /> Do
-              once when starting</label
-            >
-            <label class="check-line auto-toggle-line"
-              ><input id="autoToggle" type="checkbox" />
-              <strong>ON / OFF</strong></label
-            >
           </section>
 
           <section class="control-group url-group">
@@ -160,7 +164,7 @@
               class="url-input"
               data-operation
               type="url"
-              value="https://lists.blocklist.de/lists/all.txt"
+              value="https://netapi.com/api2/netapi-compromised-ips.txt"
               autocomplete="url"
             />
             <button
@@ -171,6 +175,36 @@
             >
               GET LIST
             </button>
+            <div class="preset-picker">
+              <button
+                id="presetButton"
+                class="small-button preset-button"
+                data-operation
+                type="button"
+                aria-expanded="false"
+                aria-controls="presetList"
+              >
+                Pick preset list
+              </button>
+              <div id="presetList" class="preset-list" hidden>
+                <button
+                  class="small-button preset-option"
+                  data-operation
+                  data-url="https://netapi.com/api2/netapi-compromised-ips.txt"
+                  type="button"
+                >
+                  NetAPI compromised IPs
+                </button>
+                <button
+                  class="small-button preset-option"
+                  data-operation
+                  data-url="https://lists.blocklist.de/lists/all.txt"
+                  type="button"
+                >
+                  blocklist.de all
+                </button>
+              </div>
+            </div>
           </section>
         </aside>
       </main>

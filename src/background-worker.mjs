@@ -3,7 +3,7 @@ import { isIP } from 'node:net';
 import { release as osRelease } from 'node:os';
 import { applyAddressExclusions, extractAddresses } from './ip-list.mjs';
 
-const DEFAULT_LIST_URL = 'https://lists.blocklist.de/lists/all.txt';
+const DEFAULT_LIST_URL = 'https://netapi.com/api2/netapi-compromised-ips.txt';
 const MAX_LIST_BYTES = 25 * 1024 * 1024;
 
 const ADD_RULES_SCRIPT = String.raw`

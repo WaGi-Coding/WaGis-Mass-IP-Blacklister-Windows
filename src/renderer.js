@@ -48,6 +48,8 @@ const elements = {
   automaticUpdates: document.getElementById('automaticUpdates'),
   autoToggle: document.getElementById('autoToggle'),
   listUrl: document.getElementById('listUrl'),
+  presetButton: document.getElementById('presetButton'),
+  presetList: document.getElementById('presetList'),
 };
 
 let exclusions = [];
@@ -112,6 +114,7 @@ function getDirections() {
 
 function setBusy(value) {
   busy = value;
+  if (value) closePresetList();
   document.querySelectorAll('[data-operation]').forEach((control) => {
     control.disabled = value || autoModeActive;
   });
@@ -120,10 +123,16 @@ function setBusy(value) {
 
 function setAutoLocked(value) {
   autoModeActive = value;
+  if (value) closePresetList();
   document.querySelectorAll('[data-operation]').forEach((control) => {
     control.disabled = value || busy;
   });
   elements.autoToggle.disabled = busy;
+}
+
+function closePresetList() {
+  elements.presetList.hidden = true;
+  elements.presetButton.setAttribute('aria-expanded', 'false');
 }
 
 async function updatePreview() {
@@ -391,6 +400,28 @@ elements.listUrl.addEventListener(
   'change',
   () => void saveSettingsAfterChange(),
 );
+elements.presetButton.addEventListener('click', () => {
+  const isOpen = elements.presetList.hidden;
+  elements.presetList.hidden = !isOpen;
+  elements.presetButton.setAttribute('aria-expanded', String(isOpen));
+});
+elements.presetList.addEventListener('click', (event) => {
+  const option = event.target.closest('[data-url]');
+  if (!option) return;
+  elements.listUrl.value = option.dataset.url;
+  closePresetList();
+  elements.presetButton.focus();
+  void saveSettingsAfterChange();
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.preset-picker')) closePresetList();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !elements.presetList.hidden) {
+    closePresetList();
+    elements.presetButton.focus();
+  }
+});
 
 document.querySelectorAll('[data-operation]').forEach((control) => {
   control.disabled = false;

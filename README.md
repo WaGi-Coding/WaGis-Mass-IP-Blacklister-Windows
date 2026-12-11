@@ -49,7 +49,7 @@ The installed app requires administrator privileges to change Windows Firewall r
 
 ### Add and remove firewall rules
 
-1. Paste an IP list into the text area or select **GET LIST** to download one. List URLs must use HTTP or HTTPS; no particular file extension is required.
+1. Paste an IP list into the text area or select **GET LIST** to download one. Use **Pick preset list** to choose NetAPI or blocklist.de, or enter your own HTTP or HTTPS URL. New installations default to the NetAPI list; existing saved URLs are retained.
 2. Choose **TCP**, **UDP**, or **ALL**, then select inbound and/or outbound traffic.
 3. Optionally add exact IP exclusions. Valid IPv4, IPv6, and CIDR entries are extracted; invalid address fragments are ignored and duplicates are retained.
 4. Select **ADD** to create block rules. The app batches 10,000 addresses on Windows 10 and newer, or 1,000 on older Windows builds.

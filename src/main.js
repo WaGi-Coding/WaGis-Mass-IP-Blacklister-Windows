@@ -43,7 +43,7 @@ const DEFAULT_SETTINGS = {
   automaticUpdates: false,
   runAtStartup: false,
   startMinimized: false,
-  listUrl: 'https://lists.blocklist.de/lists/all.txt',
+  listUrl: 'https://netapi.com/api2/netapi-compromised-ips.txt',
 };
 
 let updateCheckInProgress = false;
