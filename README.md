@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-	<img width="580" height="665" alt="img" src="https://github.com/user-attachments/assets/64c23d89-819f-4c4f-b5ee-6c938539bd11" />
+	<img width="580" height="665" alt="img" src="./UI.png" />
 </p>
 
 ---
